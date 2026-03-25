@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profile and role information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier for the user." },
+        "displayName": { "type": "string", "description": "User's full name." },
+        "email": { "type": "string", "format": "email", "description": "User's email address." },
+        "photoURL": { "type": "string", "format": "uri", "description": "URL to the user's profile picture." },
+        "role": { "type": "string", "enum": ["admin", "citizen"], "description": "User's role in the system." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user profile was created." }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Complaint": {
+      "title": "Civic Incident Report",
+      "description": "Represents a reported civic issue.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the complaint." },
+        "name": { "type": "string", "description": "Name of the reporter." },
+        "location": { "type": "string", "description": "Human-readable location description." },
+        "lat": { "type": "number", "description": "Latitude coordinate." },
+        "lng": { "type": "number", "description": "Longitude coordinate." },
+        "description": { "type": "string", "description": "Detailed description of the issue." },
+        "image": { "type": "string", "description": "Base64 or URL of the evidence image." },
+        "severity": { "type": "string", "enum": ["Low", "Medium", "High"], "description": "Severity level of the issue." },
+        "status": { "type": "string", "enum": ["Pending", "Resolved"], "description": "Current status of the report." },
+        "damageType": { "type": "string", "enum": ["Pothole", "Crack", "Waste Management", "Street Light", "Water Leakage", "Public Safety"], "description": "Category of the civic issue." },
+        "date": { "type": "string", "format": "date", "description": "Date the report was submitted." },
+        "priorityScore": { "type": "number", "description": "AI-calculated priority score (0-100)." },
+        "authorUid": { "type": "string", "description": "UID of the user who submitted the report." }
+      },
+      "required": ["name", "location", "description", "image", "severity", "status", "damageType", "date", "authorUid"]
+    },
+    "Notification": {
+      "title": "User Notification",
+      "description": "Stores notifications for users about their reports.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the notification." },
+        "userId": { "type": "string", "description": "UID of the user receiving the notification." },
+        "title": { "type": "string", "description": "Title of the notification." },
+        "message": { "type": "string", "description": "Message content of the notification." },
+        "type": { "type": "string", "enum": ["info", "success", "warning", "error"], "description": "Type of notification." },
+        "read": { "type": "boolean", "description": "Whether the notification has been read." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the notification was created." },
+        "relatedComplaintId": { "type": "string", "description": "ID of the related complaint, if any." }
+      },
+      "required": ["userId", "title", "message", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user profiles."
+    },
+    "/complaints/{complaintId}": {
+      "schema": "Complaint",
+      "description": "Collection of reported civic incidents."
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Collection of user notifications."
+    }
+  }
+}

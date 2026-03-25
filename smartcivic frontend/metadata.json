@@ -1,0 +1,8 @@
+{
+  "name": "CivicRoad AI",
+  "description": "AI-powered road damage detection and smart civic complaint management system for safer infrastructure.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}

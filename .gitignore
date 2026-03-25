@@ -1,0 +1,22 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+
+# Node
+node_modules/
+dist/
+build/
+
+# Environment files
+.env
+
+# Dataset / Model
+*.h5
+*.csv
+media/
+
+# OS files
+.DS_Store
+Thumbs.db
